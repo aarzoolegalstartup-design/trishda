@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trisdha Realty | Premium Homes, Plots and Commercial Property</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08111f;--panel:#101d31;--gold:#d8b36a;--ivory:#f3efe6;--mute:#a9b4c6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ivory);font:400 1rem/1.7 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Marcellus,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,5.8rem);max-width:11ch}
+h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:1.2rem}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(8,17,31,.75);backdrop-filter:blur(12px);z-index:10}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.4rem;color:var(--gold)}
+.logo img{height:42px}
+nav{display:flex;gap:2rem}
+nav a:hover,nav a.on{color:var(--gold)}
+#burger{display:none;background:none;border:0;color:var(--gold);font-size:1.8rem;cursor:pointer}
+section{padding:7rem 7%}
+section:not(.hero){background:rgba(8,17,31,.94)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem}
+.hero p{font-size:1.2rem;color:var(--mute)}
+.btn{display:inline-block;margin:.4rem .4rem 0 0;padding:.85rem 1.7rem;background:var(--gold);color:var(--bg);font-weight:800;border:1px solid var(--gold);cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #d8b36a55}
+.ghost{background:transparent;color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.reveal-img{overflow:hidden;border-radius:200px 200px 0 0}
+.reveal-img img{width:100%;height:520px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;perspective:1000px}
+.card{background:var(--panel);transform-style:preserve-3d;transition:transform .2s;border-bottom:3px solid var(--gold)}
+.card img,.gallery img{width:100%;height:240px;object-fit:cover;background:linear-gradient(135deg,#1b2d49,#0d1829)}
+.card div{padding:1.4rem;transform:translateZ(35px)}
+.card strong,.float strong{display:block;color:var(--gold);font-size:1.4rem}
+.feature{position:relative}
+.feature>img{width:100%;height:75vh;object-fit:cover}
+.float{position:relative;margin:-6rem 0 0 auto;width:min(420px,92%);padding:2rem;background:var(--panel);box-shadow:0 30px 60px #0008}
+.float h2{font-size:2rem;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gallery img{cursor:zoom-in;transition:transform .4s}
+.gallery img:hover{transform:scale(1.04)}
+#contact a#phone{font-size:1.8rem;color:var(--gold)}
+iframe{width:100%;height:360px;border:0;filter:grayscale(1) invert(.9)}
+footer{padding:2rem 7%;background:var(--bg);color:var(--mute);font-size:.85rem}
+dialog{margin:auto;max-width:92vw;background:var(--panel);border:0;padding:1rem}
+dialog img{max-height:75vh;margin-bottom:.8rem}
+dialog::backdrop{background:#000c}
+dialog button{background:var(--gold);border:0;padding:.5rem 1.2rem;cursor:pointer}
+#loader{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:1.5rem}
+#loader .logo{font-size:2rem;flex-direction:column}
+#loader .logo img{height:90px}
+#loader i{width:180px;height:2px;background:var(--gold);animation:load 1.4s ease}
+@keyframes load{from{transform:scaleX(0)}}
+@media(max-width:800px){
+#burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:1rem;padding:1.5rem 5%;background:var(--bg)}
+nav.open{display:flex}
+.split{grid-template-columns:1fr;gap:2rem}
+.gallery{grid-template-columns:1fr 1fr}
+.reveal-img img{height:380px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.hero{background:linear-gradient(90deg,#08111fe6,#08111f66 40%,transparent 62%)}
+:root{--bg:#fff;--panel:#fff;--gold:#1f4d3a;--ivory:#1c1f1d;--mute:#555d58}
+body,h1,h2,h3,.logo{font-family:Figtree,sans-serif}
+h1,h2,h3,.logo{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.5vw,4.4rem);max-width:14ch}
+h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+header{background:#fff;backdrop-filter:none;border-bottom:1px solid #dde1df;padding-block:.7rem}
+section{padding:5rem 7%}
+section:not(.hero){background:#fff}
+section#properties,section#gallery{background:#f3f5f4}
+.hero,.hero p,#loader,#loader .logo{color:#fff}
+#loader{background:#10231c}
+.btn{border-radius:5px;font-weight:700}.btn:hover{box-shadow:none}
+.hero .btn{background:#fff;border-color:#fff;color:#10231c}
+.hero .ghost{background:transparent;color:#fff}
+.reveal-img{border-radius:8px}
+.card{border:1px solid #dde1df;border-radius:8px;overflow:hidden}
+.float{border-radius:8px;box-shadow:0 8px 24px #0002}
+iframe{filter:none}
+footer{background:#10231c;color:#cfd8d3}
+
+.hero{--photo:url(https://images.unsplash.com/photo-1460317442991-0ec209397118?w=2000&q=85);position:relative;overflow:hidden;justify-content:flex-end;padding-bottom:5rem;background:#10231c!important}
+.slices{position:absolute;inset:-2%}
+.slices i{position:absolute;inset:0;background:var(--photo) center/cover;clip-path:inset(0 calc((5 - var(--i))*100%/6) 0 calc(var(--i)*100%/6 - 1px))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003 30%,#000c)}
+.hero>:not(.slices){position:relative;z-index:1}
+.hero h1{font-size:clamp(2.8rem,8vw,7rem);line-height:1}
+#properties{overflow:hidden}
+.grid.rail{display:flex;flex-wrap:nowrap}
+.rail .card{flex:0 0 min(460px,80vw)}
+.rail .card img{height:42vh}
+
+.hero h1{font-size:clamp(2.2rem,5vw,4.2rem);max-width:20ch}
+#search{display:flex;flex-wrap:wrap;gap:.5rem;background:#fff;padding:.7rem;border-radius:10px;width:min(900px,100%);text-shadow:none}
+#search select{flex:1 1 150px;padding:.8rem;border:1px solid #dde1df;border-radius:5px;font:inherit}
+#search .btn{margin:0;background:#1f4d3a;color:#fff;border-color:#1f4d3a}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}.chips button{padding:.45rem 1rem;border:1px solid #1f4d3a;border-radius:30px;background:#fff;font:inherit;cursor:pointer}
+#count{margin:1rem 0}
+.grid{display:grid;grid-template-columns:1fr;gap:1.2rem;max-width:1100px}
+.card{display:grid;grid-template-columns:300px 1fr 220px;background:#fff}
+.card img{height:100%;min-height:220px}
+.card aside{padding:1.4rem;border-left:1px solid #dde1df;align-self:center}
+.card dl{display:flex;gap:2rem;margin-top:.8rem}.card dt{font-size:.8rem;color:#555d58}.card dd{font-weight:700}
+.card[hidden]{display:none}
+@media(max-width:800px){.card{grid-template-columns:1fr}.card aside{border-left:0}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="logo"><img src="logo.png" alt="" onerror="this.remove()"><span>Trisdha Realty</span></div><i></i></div>
+
+<header>
+  <a class="logo" href="#home"><img src="logo.png" alt="" onerror="this.remove()"><span>Trisdha Realty</span></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav><a href="#about">About</a><a href="#properties">Properties</a><a href="#featured">Featured</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="slices" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
+  <h1>See the property first. Decide after.</h1>
+  <p>Homes, plots, shops and offices to buy, sell or rent.</p>
+  <form id="search"><select id="deal" aria-label="Buy or rent"><option value="buy">Buy</option><option value="rent">Rent</option></select><select id="loc" aria-label="Locality"><option value="">All localities</option><option value="Dwarka">Dwarka</option><option value="Vasant Kunj">Vasant Kunj</option><option value="Saket">Saket</option><option value="Janakpuri">Janakpuri</option><option value="Rohini">Rohini</option></select><select id="type" aria-label="Property type"><option value="">All types</option><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="Builder floor">Builder floor</option><option value="Office">Office</option><option value="Plot">Plot</option></select><select id="max" aria-label="Budget"><option value="">Any budget</option><option value="30000">Up to ₹30,000</option><option value="10000000">Up to ₹1 Cr</option><option value="20000000">Up to ₹2 Cr</option><option value="30000000">Up to ₹3 Cr</option></select><button class="btn">Search</button></form>
+</section>
+<section id="about" class="split">
+  <div class="reveal-img"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80" alt="Bright modern living room" loading="lazy"></div>
+  <div><h2>How we work</h2><p>Trisdha Realty helps you buy, sell and rent homes, plots and commercial spaces. We shortlist options that fit your budget, arrange site visits and guide you through the paperwork.</p></div>
+</section>
+<section id="properties"><h2>Property for sale and rent in New Delhi</h2><div class="chips"><button type="button">All</button><button type="button">Dwarka</button><button type="button">Vasant Kunj</button><button type="button">Saket</button><button type="button">Janakpuri</button><button type="button">Rohini</button></div><p id="count" role="status"></p><div class="grid" id="cards"></div></section>
+<section id="featured">
+  <div class="feature"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1600&q=80" alt="Luxury villa with pool" loading="lazy">
+    <div class="float"><h2>The Courtyard Villa</h2><p>4 BHK, private pool, landscaped garden</p><strong>₹<b data-count="3.75">0</b> Cr*</strong><a class="btn wa" data-msg="I am interested in The Courtyard Villa.">Enquire now</a></div>
+  </div>
+</section>
+<section id="gallery"><h2>Gallery</h2><div class="gallery" id="shots"></div></section>
+<section id="contact" class="split">
+  <div><h2>Call or visit</h2>
+    <p><a id="phone" href="tel:+910000000000">+91 00000 00000</a></p>
+    <p id="address">Your office address, New Delhi</p>
+    <a class="btn wa" data-msg="Hello, I am looking for a property.">Chat on WhatsApp</a></div>
+  <iframe title="Office location" loading="lazy" src="https://www.google.com/maps?q=New+Delhi&output=embed"></iframe>
+</section>
+</main>
+<footer>© 2026 Trisdha Realty. *Prices and listings are samples; confirm current details with us.</footer>
+<dialog id="box"><img alt="Enlarged property photo"><button>Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Apni details yahan badlein
+const WHATSAPP = '910000000000';
+const U = id => `https://images.unsplash.com/photo-${id}?w=800&q=80`;
+const props = [
+  ['3 BHK Apartment in Dwarka','Park facing, covered parking','₹1.45 Cr*','1522708323590-d24dbb6b0267','buy','Dwarka','Flat','1,550 sq ft',14500000],
+  ['4 BHK Villa in Vasant Kunj','Independent home with garden','₹2.90 Cr*','1613490493576-7fde63acd811','buy','Vasant Kunj','Villa','3,200 sq ft',29000000],
+  ['3 BHK Builder Floor in Saket','Lift and stilt parking','₹1.10 Cr*','1600047509807-ba8f99d2cdde','buy','Saket','Builder floor','1,350 sq ft',11000000],
+  ['Office Space in Janakpuri','Near metro, ready to move','₹95 Lakh*','1497366216548-37526070297c','buy','Janakpuri','Office','900 sq ft',9500000],
+  ['Residential Plot in Rohini','Corner plot','₹60 Lakh*','1500076656116-558758c991c1','buy','Rohini','Plot','900 sq ft',6000000],
+  ['Studio Flat in Dwarka','Fully furnished','₹25,000/month*','1502672260266-1c1ef2d93688','rent','Dwarka','Flat','550 sq ft',25000]
+];
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+$('#cards').innerHTML = props.map(([n,d,p,i,,,t,ar]) => `<article class="card"><img src="${U(i)}" alt="${n}" loading="lazy"><div><h3>${n}</h3><p>${d}</p><dl><div><dt>Area</dt><dd>${ar}</dd></div><div><dt>Type</dt><dd>${t}</dd></div></dl></div><aside><strong>${p}</strong><a class="btn wa" data-msg="I am interested in ${n}.">Contact on WhatsApp</a></aside></article>`).join('');
+$('#shots').innerHTML = props.map(([n,,,i]) => `<img src="${U(i)}" alt="${n}" tabindex="0" loading="lazy">`).join('');
+
+$$('.wa').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+const burger = $('#burger'), nav = $('nav'), box = $('#box');
+burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
+nav.onclick = () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); };
+
+$$('#shots img').forEach(img => {
+  const open = () => { box.querySelector('img').src = img.src; box.showModal(); };
+  img.onclick = open;
+  img.onkeydown = e => e.key === 'Enter' && open();
+});
+box.querySelector('button').onclick = () => box.close();
+
+$$('.card').forEach(c => {
+  c.onpointermove = e => {
+    const r = c.getBoundingClientRect();
+    c.style.transform = `rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`;
+  };
+  c.onpointerleave = () => c.style.transform = '';
+});
+
+setTimeout(() => $('#loader').remove(), 1500);
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero > *', {y:60, opacity:0, stagger:.15, delay:1.4, duration:1});
+  gsap.fromTo('.reveal-img', {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', duration:1.4, scrollTrigger:{trigger:'#about', start:'top 70%'}});
+  gsap.to('.float', {y:-40, scrollTrigger:{trigger:'#featured', scrub:true}});
+  const price = $('[data-count]'), n = {v:0};
+  gsap.to(n, {v:+price.dataset.count, duration:2, scrollTrigger:{trigger:'.float', start:'top 85%'}, onUpdate:() => price.textContent = n.v.toFixed(2)});
+  $$('main section[id]').forEach(s => ScrollTrigger.create({trigger:s, start:'top 50%', end:'bottom 50%',
+    onToggle:t => nav.querySelector(`[href="#${s.id}"]`)?.classList.toggle('on', t.isActive)}));
+} else $('[data-count]').textContent = '3.75';
+
+</script>
+<script>
+// Apni photos isi folder mein rakhein; mil gayi to stock photo ki jagah dikhengi
+const own = (file, use) => { const t = new Image(); t.onload = () => use(file); t.src = file; };
+document.querySelectorAll('.card img').forEach((img,i) => own(`p${i+1}.jpg`, f => {
+  img.src = f; const s = document.querySelectorAll('#shots img')[i]; if (s) s.src = f;
+}));
+own('about.jpg', f => document.querySelector('.reveal-img img').src = f);
+own('villa.jpg', f => document.querySelector('.feature > img').src = f);
+own('hero.jpg', f => document.querySelector('.hero').style.setProperty('--photo', `url(${f})`));
+</script>
+<script>
+if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.from('.slices i', {yPercent:i => i%2 ? 100 : -100, duration:1.4, delay:1.3, stagger:.08, ease:'power4.out'});
+  gsap.to('.slices', {scale:1.18, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+  const hero = document.querySelector('.hero');
+  hero.onpointermove = e => gsap.to('.slices', {x:(.5-e.clientX/innerWidth)*30, y:(.5-e.clientY/innerHeight)*20, duration:1});
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+}
+</script>
+<script>
+const form = document.querySelector('#search'), val = id => document.getElementById(id).value;
+function filter() {
+  let n = 0;
+  document.querySelectorAll('.card').forEach((card,i) => {
+    const [,,,,deal,loc,type,,price] = props[i];
+    const ok = deal === val('deal') && (!val('loc') || loc === val('loc')) && (!val('type') || type === val('type')) && (!val('max') || price <= +val('max'));
+    card.hidden = !ok; if (ok) n++;
+  });
+  document.querySelector('#count').textContent = n ? `${n} ${n === 1 ? 'property' : 'properties'} for ${val('deal') === 'buy' ? 'sale' : 'rent'}` : 'No match. Try another locality or budget.';
+  window.ScrollTrigger && ScrollTrigger.refresh();
+}
+form.onsubmit = e => { e.preventDefault(); filter(); document.querySelector('#properties').scrollIntoView(); };
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
+  document.getElementById('loc').value = b.textContent === 'All' ? '' : b.textContent; filter();
+});
+filter();
+</script>
+</body>
+</html>
